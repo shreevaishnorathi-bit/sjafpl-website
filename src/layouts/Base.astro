@@ -1,0 +1,90 @@
+---
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { company, contacts } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  ogImage?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  hideMobileCta?: boolean;
+}
+
+const { title, description, ogImage = '/og-image.jpg', type = 'website', noindex = false, jsonLd, hideMobileCta = false } = Astro.props;
+const site = Astro.site ?? new URL('https://sjafpl.netlify.app');
+const canonical = new URL(Astro.url.pathname, site).href;
+const fullTitle = title.includes('SJAFPL') ? title : `${title} | SJAFPL`;
+const og = new URL(ogImage, site).href;
+
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: company.legalName,
+  alternateName: company.shortName,
+  url: site.href,
+  email: company.email,
+  foundingDate: String(company.established),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: company.address.street,
+    addressLocality: company.address.locality,
+    addressRegion: company.address.region,
+    postalCode: company.address.postalCode,
+    addressCountry: company.address.country,
+  },
+  contactPoint: contacts.map((c) => ({
+    '@type': 'ContactPoint',
+    telephone: c.tel,
+    contactType: 'sales',
+    availableLanguage: ['English'],
+  })),
+};
+const ld = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#022233" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={company.legalName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    {!hideMobileCta && <a class="mobile-cta btn btn--primary" href="/enquiry/">Make an Enquiry</a>}
+    <style>
+      .mobile-cta { display: none; }
+      @media (max-width: 760px) {
+        .mobile-cta {
+          display: flex; position: fixed; left: 16px; right: 16px; bottom: 14px; z-index: 40;
+          box-shadow: 0 6px 20px rgba(2, 34, 51, .25);
+        }
+        :global(body:has(.mobile-cta)) { padding-bottom: 76px; }
+      }
+    </style>
+  </body>
+</html>

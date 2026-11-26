@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /enquiry/thank-you/
+
+Sitemap: https://sjafpl.netlify.app/sitemap-index.xml

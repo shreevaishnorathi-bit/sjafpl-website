@@ -1,0 +1,31 @@
+---
+// Shows an in-house 3D render from src/assets/renders/<key>.(png|jpg|webp).
+// Falls back to a quiet branded placeholder if the render is not in place yet.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  name?: string;
+  alt: string;
+  widths?: number[];
+  sizes?: string;
+  loading?: 'eager' | 'lazy';
+  class?: string;
+  aspect?: string;
+}
+const { name, alt, widths = [480, 800, 1200, 1600], sizes = '(max-width: 760px) 100vw, 50vw', loading = 'lazy', class: cls = '', aspect = '4 / 3' } = Astro.props;
+
+const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/renders/*.{png,jpg,jpeg,webp}', { eager: true });
+const entry = name ? Object.entries(files).find(([p]) => p.split('/').pop()!.replace(/\.\w+$/, '') === name) : undefined;
+const img = entry?.[1].default;
+---
+{img ? (
+  <Image src={img} alt={alt} widths={widths.filter((w) => w <= img.width)} sizes={sizes} loading={loading} decoding="async" class={cls} format="webp" quality={82} fetchpriority={loading === 'eager' ? 'high' : 'auto'} />
+) : (
+  <div class={`ph ${cls}`} style={`aspect-ratio:${aspect}`} role="img" aria-label={alt}>
+    <svg viewBox="0 0 120 90" width="120" aria-hidden="true"><rect x="38" y="14" width="44" height="62" rx="6" fill="#e6edf1"/><ellipse cx="60" cy="14" rx="22" ry="5" fill="#d6e1e7"/><ellipse cx="60" cy="14" rx="6" ry="1.6" fill="#c9a77c"/></svg>
+  </div>
+)}
+<style>
+  .ph { display: grid; place-items: center; background: linear-gradient(160deg, #f3f5f7, #e7ecef); width: 100%; }
+</style>

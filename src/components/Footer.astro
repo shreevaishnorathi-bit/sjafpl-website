@@ -1,0 +1,69 @@
+---
+import { company, contacts } from '../data/site';
+import ContactActions from './ContactActions.astro';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container footer__grid">
+    <div>
+      <p class="f-mark">SJAFPL</p>
+      <p class="f-name">{company.legalName}</p>
+      <p class="f-copy">Cast LLDPE stretch film, made in-house in Gujarat, India.</p>
+      <p class="f-badge">CPCB EPR registered</p>
+    </div>
+    <div>
+      <h2 class="f-h">Talk to us</h2>
+      <ul class="f-contacts">
+        {contacts.map((c) => (
+          <li>
+            <span class="f-person">{c.name}</span>
+            <ContactActions contact={c} variant="dark" />
+          </li>
+        ))}
+        <li><a class="f-mail" href={`mailto:${company.email}`}>{company.email}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="f-h">Plant</h2>
+      <address>
+        {company.address.lines.map((l) => <span>{l}<br /></span>)}
+      </address>
+    </div>
+    <div>
+      <h2 class="f-h">Explore</h2>
+      <ul class="f-links">
+        <li><a href="/products/">Product</a></li>
+        <li><a href="/about/">About Us</a></li>
+        <li><a href="/contact/">Contact Us</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/SJAFPL-Brochure.pdf" download>Download brochure (PDF)</a></li>
+        <li><a href="/privacy/">Privacy notice</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container f-base">
+    <span>© {year} {company.legalName}</span>
+    <span>Specifications are indicative ranges, confirmed per order. Product images are illustrative.</span>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--navy-900); color: #b9cad3; padding: 64px 0 28px; font-size: 0.95rem; }
+  .footer__grid { display: grid; grid-template-columns: 1.3fr 1.2fr 1.1fr 0.9fr; gap: 40px; }
+  @media (max-width: 960px) { .footer__grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .footer__grid { grid-template-columns: 1fr; gap: 32px; } }
+  .f-mark { color: #fff; font-weight: 850; font-size: 1.5rem; margin: 0; letter-spacing: .02em; }
+  .f-name { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: #8fa6b2; margin: 4px 0 16px; }
+  .f-copy { max-width: 30ch; }
+  .f-badge { display: inline-block; border: 1px solid #2c5263; color: #d7e3ea; padding: 6px 12px; border-radius: 999px; font-size: .8rem; font-weight: 600; }
+  .f-h { color: #fff; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 16px; }
+  .footer a { color: #d7e3ea; text-decoration: none; }
+  .footer a:hover { color: var(--cyan); }
+  .f-contacts, .f-links { list-style: none; padding: 0; margin: 0; }
+  .f-contacts li { margin-bottom: 14px; }
+  .f-person { display: block; color: #fff; font-weight: 600; margin-bottom: 6px; }
+  .f-mail { word-break: break-all; }
+  .f-links li { margin-bottom: 10px; }
+  address { font-style: normal; line-height: 1.7; }
+  .f-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid #16394a; margin-top: 48px; padding-top: 22px; font-size: .82rem; color: #8fa6b2; }
+</style>

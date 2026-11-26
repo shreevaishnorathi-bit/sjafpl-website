@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { company } from '../data/site';
+const updated = '26 November 2026';
+---
+<Base title="Privacy Notice | SJAFPL" description="How Shree Jai Ambe FlexiPack Pvt Ltd uses the details you send through the website enquiry form.">
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">Privacy notice</p>
+      <h1>How we use your enquiry details</h1>
+      <p class="lede">Last updated {updated}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Who we are</h2>
+      <p>This website is run by {company.legalName} ("SJAFPL", "we"), {company.address.lines.join(' ')}. For any privacy question or request, email <a href={`mailto:${company.email}`}>{company.email}</a>.</p>
+
+      <h2>What we collect</h2>
+      <p>We only collect what you type into the enquiry form:</p>
+      <ul>
+        <li>Your full name, firm, country, phone number and email address</li>
+        <li>The type of film you are interested in, and any sizes you enter (thickness, width, length, core diameter)</li>
+        <li>Your message, and whether you asked for a free sample</li>
+      </ul>
+      <p>We do not use analytics, advertising or tracking cookies on this website.</p>
+
+      <h2>Why we use it</h2>
+      <p>We use your details only to reply to your enquiry: to understand your requirement, prepare a quotation or sample, and stay in touch about that enquiry. We do not sell your details or add you to marketing lists. By sending the form, you agree to this use.</p>
+
+      <h2>Where it goes</h2>
+      <p>When you send the form, your details are emailed to our company inbox ({company.email}, a Google Gmail account) and kept in the form records of our website host, Netlify, Inc. These providers may store or process the data outside India, including in the United States.</p>
+
+      <h2>How long we keep it</h2>
+      <p>We keep your enquiry only as long as we need it to handle the enquiry and any business that follows from it. After that, we delete it.</p>
+
+      <h2>Your choices and rights</h2>
+      <p>You can ask us at any time to see, correct or delete the details you sent, or withdraw your agreement to our using them, by emailing <a href={`mailto:${company.email}`}>{company.email}</a>. We will respond as soon as we can.</p>
+      <p>If you are in India and are not satisfied with our response, you may complain to the Data Protection Board of India. If you are in the UK or the European Union, you may also contact your local data protection authority.</p>
+
+      <h2>Changes</h2>
+      <p>If we change how we use enquiry details, we will update this page and the date above.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .prose { max-width: 780px; }
+  .prose h2 { font-size: 1.35rem; margin-top: 1.8em; }
+  .prose h2:first-child { margin-top: 0; }
+  .prose ul { padding-left: 1.2em; }
+  .prose li { margin-bottom: 6px; }
+</style>

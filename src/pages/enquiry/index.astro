@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import EnquiryForm from '../../components/EnquiryForm.astro';
+import ContactActions from '../../components/ContactActions.astro';
+import { company, contacts } from '../../data/site';
+---
+<Base
+  title="Make an Enquiry | SJAFPL Stretch Film"
+  description="Send SJAFPL your stretch film requirement: film type, thickness, width, length and core. Our team will review it and get back to you."
+  hideMobileCta
+>
+  <section class="enq-page">
+    <div class="container enq">
+      <aside class="enq__side">
+        <p class="eyebrow">Make an enquiry</p>
+        <h1>Tell us what you need to wrap.</h1>
+        <hr class="rule" />
+        <p>Required fields are marked. Sizes are optional, and estimates are fine.</p>
+        <ul class="check-list">
+          <li>Made to your width, length and core</li>
+          <li>Master rolls or ready-to-use rolls</li>
+          <li>Free samples available</li>
+        </ul>
+        <div class="direct">
+          <p class="direct__h">Prefer to talk?</p>
+          {contacts.map((c) => (
+            <div class="direct__row"><span>{c.name}</span><ContactActions contact={c} /></div>
+          ))}
+          <a href={`mailto:${company.email}`} class="direct__mail">{company.email}</a>
+        </div>
+      </aside>
+      <div class="card enq__form">
+        <EnquiryForm id="enquiry-page" />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .enq-page { background: var(--grey-50); padding: clamp(40px, 6vw, 72px) 0; }
+  .enq { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: clamp(28px, 5vw, 56px); align-items: start; }
+  .enq h1 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); }
+  .enq__form { padding: clamp(20px, 3.5vw, 36px); }
+  .direct { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--grey-200); display: grid; gap: 14px; }
+  .direct__h { font-weight: 700; color: var(--navy-900); margin: 0; }
+  .direct__row span:first-child { display: block; font-weight: 600; font-size: .93rem; margin-bottom: 4px; }
+  .direct__mail { font-weight: 600; word-break: break-all; }
+  @media (max-width: 960px) {
+    .enq { grid-template-columns: 1fr; }
+    .direct { display: none; }
+  }
+</style>

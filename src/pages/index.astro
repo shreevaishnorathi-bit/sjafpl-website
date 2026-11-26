@@ -1,0 +1,197 @@
+---
+import Base from '../layouts/Base.astro';
+import Render from '../components/Render.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { keyFacts, products, company } from '../data/site';
+
+const featured = products.filter((p) => p.slug !== 'custom-solutions');
+
+const basics = [
+  {
+    title: 'What it is',
+    text: 'Stretch film is a highly stretchable plastic film, most commonly made from LLDPE, that is wrapped around a load under tension. As the film tries to recover its length, it pulls the load together and holds it tight.',
+  },
+  {
+    title: 'What it does',
+    text: 'Its main job is unitising: turning stacked cartons or goods into one stable pallet load for storage, dispatch and transport. It is also used to bundle smaller items.',
+  },
+  {
+    title: 'Why cast film',
+    text: 'Cast film is chilled quickly on rolls after extrusion. Compared with blown film, this usually gives better clarity and a more even gauge, and cast rolls unwind quietly. Blown film is often chosen where extra toughness matters more.',
+  },
+  {
+    title: 'Choosing the right film',
+    text: 'The right film depends on the load (weight, shape, sharp edges), whether it is wrapped by hand or by machine, and how far the film is stretched. Engineers compare applied film on measures such as percent stretch, film thickness, number of wraps and containment force.',
+  },
+];
+---
+<Base
+  title="Cast LLDPE Stretch Film Manufacturer in Gujarat, India | SJAFPL"
+  description="Shree Jai Ambe FlexiPack makes cast LLDPE stretch film in Gujarat, India: hand, machine, jumbo, pre-stretched, coloured, UV-resistant and cling film, made to your size."
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">Stretch film manufacturer · Gujarat, India</p>
+        <h1>Holds more.<br />Wastes less.</h1>
+        <hr class="rule" />
+        <p class="lede">Cast LLDPE stretch film, made in-house in Gujarat, India. Hand, machine, jumbo and speciality rolls, cut to your width, length and core.</p>
+        <div class="hero__actions">
+          <a href="/enquiry/" class="btn btn--primary">Make an Enquiry</a>
+          <a href="/products/" class="btn btn--ghost">View products</a>
+        </div>
+        <p class="hero__meta">Supplying India, the Gulf, Africa, Europe &amp; UK and Asia</p>
+      </div>
+      <div class="hero__visual">
+        <Render name="hero" alt="Clear cast stretch film rolls on cardboard cores" loading="eager" sizes="(max-width: 900px) 100vw, 55vw" />
+      </div>
+    </div>
+    <div class="hero__shape" aria-hidden="true"></div>
+  </section>
+
+  <!-- KEY FACTS -->
+  <section class="facts" aria-label="Key facts">
+    <div class="container">
+      <ul class="facts__list">
+        {keyFacts.map((f) => (
+          <li><strong>{f.value}</strong><span>{f.label}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- STRETCH FILM BASICS -->
+  <section class="section">
+    <div class="container basics">
+      <div class="basics__intro">
+        <p class="eyebrow">Stretch film, briefly</p>
+        <h2>What stretch film does, and how to choose it</h2>
+        <hr class="rule" />
+        <div class="basics__img">
+          <Render name="pallet" alt="Pallet load of cartons wrapped in clear stretch film" sizes="(max-width: 900px) 100vw, 40vw" />
+        </div>
+      </div>
+      <div class="basics__items">
+        {basics.map((b, i) => (
+          <article class="basic">
+            <span class="basic__n">0{i + 1}</span>
+            <div>
+              <h3>{b.title}</h3>
+              <p>{b.text}</p>
+            </div>
+          </article>
+        ))}
+        <p class="sources small muted">
+          Sources:&nbsp;
+          <a href="https://en.wikipedia.org/wiki/Stretch_wrap" rel="noopener" target="_blank">Stretch wrap (Wikipedia)</a> ·
+          <a href="https://en.wikipedia.org/wiki/Blown_film_extrusion" rel="noopener" target="_blank">Blown film extrusion (Wikipedia)</a> ·
+          <a href="https://www.lantech.com/blown-vs-cast-how-is-stretch-film-made/" rel="noopener" target="_blank">Lantech: blown vs cast</a> ·
+          <a href="https://store.astm.org/d8314-20.html" rel="noopener" target="_blank">ASTM D8314, guide to testing applied stretch film</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RANGE -->
+  <section class="section section--grey">
+    <div class="container">
+      <div class="head-row">
+        <div>
+          <p class="eyebrow">The range</p>
+          <h2>One film family. Every wrapping need.</h2>
+        </div>
+        <a href="/products/" class="btn btn--ghost">See all products</a>
+      </div>
+      <ul class="range">
+        {featured.map((p) => (
+          <li>
+            <a href={`/products/#${p.slug}`} class="range__card card">
+              <div class="range__img"><Render name={p.image} alt={p.alt ?? p.name} sizes="(max-width: 640px) 50vw, 25vw" widths={[320, 480, 640]} /></div>
+              <div class="range__body">
+                <h3>{p.name}</h3>
+                <p>{p.short}</p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="range__foot">
+        Used in logistics, warehousing, manufacturing, e-commerce &amp; retail, food &amp; FMCG and export.
+        Previously exported to {company.pastExports.join(', ').replace(/, ([^,]*)$/, ' and $1')}.
+      </p>
+    </div>
+  </section>
+
+  <!-- ENQUIRY -->
+  <section class="section" id="enquiry">
+    <div class="container enq">
+      <div class="enq__intro">
+        <p class="eyebrow">Make an enquiry</p>
+        <h2>Tell us what you need to wrap.</h2>
+        <hr class="rule" />
+        <p>Share the film type and any sizes you know. Estimates are fine. Our team will review your requirement and get back to you.</p>
+        <ul class="check-list">
+          <li>Made to your width, length and core</li>
+          <li>Master rolls or ready-to-use rolls</li>
+          <li>Free samples available</li>
+        </ul>
+      </div>
+      <div class="enq__form card">
+        <EnquiryForm id="home-enquiry" />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; overflow: hidden; background: linear-gradient(180deg, #f4f6f7 0%, #eceff1 100%); }
+  .hero__grid { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 32px; padding-top: clamp(40px, 6vw, 72px); padding-bottom: clamp(48px, 7vw, 88px); position: relative; z-index: 1; }
+  .hero h1 { margin-bottom: 22px; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 22px; }
+  .hero__meta { font-size: .9rem; color: var(--grey-500); margin: 0; }
+  .hero__visual :global(img), .hero__visual :global(.ph) { width: 100%; mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(ellipse 72% 70% at 55% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 72% 70% at 55% 50%, #000 62%, transparent 100%); }
+  .hero__shape { position: absolute; left: 0; bottom: 0; width: 260px; height: 150px; background: var(--navy-900); clip-path: polygon(0 0, 100% 100%, 0 100%); }
+  .hero__shape::after { content: ''; }
+  @media (max-width: 900px) {
+    .hero__grid { grid-template-columns: 1fr; }
+    .hero__shape { width: 140px; height: 80px; }
+  }
+
+  .facts { background: var(--navy-900); color: #cfdde5; }
+  .facts__list { list-style: none; margin: 0; padding: 26px 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .facts__list li { display: flex; flex-direction: column; gap: 2px; border-left: 2px solid #1d4557; padding-left: 14px; }
+  .facts__list strong { color: var(--white); font-size: 1.35rem; font-weight: 750; letter-spacing: -0.01em; }
+  .facts__list strong::first-letter { color: inherit; }
+  .facts__list span { font-size: .85rem; }
+  .facts__list li:nth-child(odd) strong { color: var(--white); }
+  @media (max-width: 960px) { .facts__list { grid-template-columns: repeat(3, 1fr); row-gap: 20px; } }
+  @media (max-width: 520px) { .facts__list { grid-template-columns: repeat(2, 1fr); } }
+
+  .basics { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(32px, 6vw, 72px); align-items: start; }
+  .basics__img { margin-top: 28px; border-radius: var(--radius); overflow: hidden; background: var(--grey-50); }
+  .basics__items { display: grid; gap: 4px; }
+  .basic { display: grid; grid-template-columns: 52px 1fr; gap: 8px; padding: 22px 0; border-bottom: 1px solid var(--grey-200); }
+  .basic:first-child { padding-top: 6px; }
+  .basic__n { font-weight: 800; color: var(--cyan-dark); font-size: .95rem; padding-top: 2px; }
+  .basic p { margin: 0; color: var(--grey-700); }
+  .sources { margin-top: 18px; line-height: 1.7; }
+  @media (max-width: 900px) { .basics { grid-template-columns: 1fr; } }
+
+  .head-row { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 32px; flex-wrap: wrap; }
+  .head-row h2 { margin: 0; }
+  .range { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  @media (max-width: 960px) { .range { grid-template-columns: repeat(2, 1fr); } }
+  .range__card { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: inherit; overflow: hidden; transition: border-color .15s ease, transform .15s ease; }
+  .range__card:hover { border-color: var(--cyan); color: inherit; }
+  .range__img { background: #eef1f3; }
+  .range__img :global(img) { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+  .range__body { padding: 16px 18px 18px; }
+  .range__body h3 { font-size: 1.02rem; margin-bottom: 4px; }
+  .range__body p { margin: 0; font-size: .92rem; color: var(--grey-500); }
+  .range__foot { margin: 28px 0 0; color: var(--grey-700); }
+
+  .enq { display: grid; grid-template-columns: 0.75fr 1.25fr; gap: clamp(32px, 5vw, 64px); align-items: start; }
+  .enq__form { padding: clamp(20px, 3.5vw, 36px); }
+  @media (max-width: 960px) { .enq { grid-template-columns: 1fr; } }
+</style>

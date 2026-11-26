@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import Render from '../components/Render.astro';
+import { company, process, labTests } from '../data/site';
+---
+<Base
+  title="About Us: Cast Stretch Film Plant in Saronda, Gujarat | SJAFPL"
+  description="Shree Jai Ambe FlexiPack Pvt Ltd (SJAFPL) makes cast LLDPE stretch film at its plant in Saronda, Gujarat, with 3- and 5-layer co-extrusion, slitting, rewinding and an in-house lab."
+>
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">About Us</p>
+      <h1>A new manufacturer, built around one product.</h1>
+      <p class="lede">
+        {company.legalName} (SJAFPL) makes cast LLDPE stretch film at its plant in Saronda, Gujarat.
+        Established in {company.established}, we run 3- and 5-layer cast co-extrusion, slitting and rewinding under one roof.
+        Every roll, from 2000 mm master rolls to 50 mm hand rolls, leaves the same plant.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two">
+      <div>
+        <p class="eyebrow">Manufacturing</p>
+        <h2>From resin to roll, under one roof.</h2>
+        <hr class="rule" />
+        <ol class="steps">
+          {process.map(([t, d], i) => (
+            <li><span class="steps__n">{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></li>
+          ))}
+        </ol>
+        <p class="recycle">Production scrap is recycled in-house.</p>
+      </div>
+      <div class="two__side">
+        <div class="stats">
+          <div><strong>280 t</strong><span>monthly output</span></div>
+          <div><strong>3 &amp; 5</strong><span>layers, cast co-extrusion</span></div>
+          <div><strong>2000 mm</strong><span>max. film width</span></div>
+          <div><strong>9–50 µm</strong><span>thickness</span></div>
+        </div>
+        <div class="lab card">
+          <h3>In-house lab</h3>
+          <p class="muted small">Film is tested in our own lab.</p>
+          <ul>
+            {labTests.map(([eq, what]) => <li><strong>{what}</strong><span>{eq}</span></li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--grey">
+    <div class="container">
+      <div class="promises">
+        <div class="promise card"><h3>Made to your size</h3><p>Any width from 50 to 2000 mm, with the length, core and cling you need.</p></div>
+        <div class="promise card"><h3>Master or ready-to-use rolls</h3><p>Jumbo rolls for converters, or finished hand and machine rolls.</p></div>
+        <div class="promise card"><h3>Tested in our own lab</h3><p>Thickness, tensile strength and elongation, cling and slip, and impact resistance.</p></div>
+        <div class="promise card"><h3>CPCB EPR registered</h3><p>Registered with the Central Pollution Control Board for Extended Producer Responsibility (EPR) on plastic packaging.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two two--center">
+      <div>
+        <p class="eyebrow">Where we supply</p>
+        <h2>India · Gulf · Africa · Europe &amp; UK · Asia</h2>
+        <hr class="rule" />
+        <p>We have exported to {company.pastExports.join(', ').replace(/, ([^,]*)$/, ' and $1')}, and supply buyers across {company.industries.join(', ').replace(/, ([^,]*)$/, ' and $1').toLowerCase()}.</p>
+        <p><strong>Free samples are available.</strong> Tell us your application and we'll send film to try on your own loads.</p>
+        <a href="/enquiry/" class="btn btn--primary">Make an Enquiry</a>
+      </div>
+      <div class="rounded">
+        <Render name="dispatch" alt="Row of pallet loads wrapped in clear stretch film" sizes="(max-width: 900px) 100vw, 45vw" />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .two { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(32px, 6vw, 72px); align-items: start; }
+  .two--center { align-items: center; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+  .steps li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--grey-200); }
+  .steps__n { width: 34px; height: 34px; border-radius: 50%; background: var(--navy-900); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: .9rem; }
+  .steps h3 { font-size: 1.05rem; margin: 4px 0 2px; }
+  .steps p { margin: 0; color: var(--grey-700); }
+  .recycle { margin-top: 20px; background: var(--navy-900); color: #fff; padding: 14px 18px; border-radius: var(--radius-sm); font-weight: 600; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .stats div { border: 1px solid var(--grey-200); border-radius: var(--radius); padding: 18px; }
+  .stats strong { display: block; font-size: 1.6rem; color: var(--navy-900); font-weight: 800; letter-spacing: -0.02em; }
+  .stats span { font-size: .88rem; color: var(--grey-500); }
+  .lab { padding: 24px; background: var(--cyan-soft); border-color: #cfeaf7; box-shadow: none; }
+  .lab ul { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+  .lab li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #cfeaf7; font-size: .95rem; }
+  .lab li:last-child { border-bottom: 0; }
+  .lab li span { color: var(--grey-500); text-align: right; }
+  .promises { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  @media (max-width: 960px) { .promises { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .promises { grid-template-columns: 1fr; } }
+  .promise { padding: 24px; border-top: 3px solid var(--cyan); }
+  .promise h3 { font-size: 1.05rem; }
+  .promise p { margin: 0; color: var(--grey-700); font-size: .95rem; }
+  .rounded { border-radius: var(--radius); overflow: hidden; background: var(--grey-50); }
+</style>

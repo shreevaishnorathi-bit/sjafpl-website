@@ -1,0 +1,281 @@
+---
+import { countries } from 'countries-list';
+import { filmOptions } from '../data/site';
+
+interface Props { id?: string }
+const { id = 'enquiry-form' } = Astro.props;
+
+const countryList = Object.entries(countries)
+  .map(([code, c]) => ({ code, name: c.name, dial: c.phone[0] }))
+  .sort((a, b) => a.name.localeCompare(b.name));
+const dialCodes = [...new Set(countryList.map((c) => c.dial))].sort((a, b) => a - b);
+const countryData = JSON.stringify(Object.fromEntries(countryList.map((c) => [c.name.toLowerCase(), c.dial])));
+---
+<form
+  id={id}
+  class="enquiry"
+  name="enquiry"
+  method="POST"
+  action="/enquiry/thank-you/"
+  data-netlify="true"
+  netlify-honeypot="company_website"
+  novalidate
+  data-countries={countryData}
+>
+  <input type="hidden" name="form-name" value="enquiry" />
+  <input type="hidden" name="subject" value="New website enquiry" />
+  <p class="hp" aria-hidden="true">
+    <label>Leave this field empty <input name="company_website" tabindex="-1" autocomplete="off" /></label>
+  </p>
+
+  <div class="form-status" role="alert" aria-live="assertive" hidden></div>
+
+  <fieldset>
+    <legend class="f-legend">Your details</legend>
+    <div class="row">
+      <div class="field">
+        <label for={`${id}-name`}>Full name <span class="req" aria-hidden="true">*</span></label>
+        <input id={`${id}-name`} name="Full Name" type="text" autocomplete="name" required maxlength="120" />
+        <p class="err" id={`${id}-name-err`}></p>
+      </div>
+      <div class="field">
+        <label for={`${id}-firm`}>Firm <span class="opt">(optional)</span></label>
+        <input id={`${id}-firm`} name="Firm" type="text" autocomplete="organization" maxlength="160" />
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for={`${id}-country`}>Country <span class="req" aria-hidden="true">*</span></label>
+        <input id={`${id}-country`} name="Country" type="text" list={`${id}-countries`} autocomplete="country-name" required placeholder="Start typing to search" />
+        <datalist id={`${id}-countries`}>
+          {countryList.map((c) => <option value={c.name} />)}
+        </datalist>
+        <p class="err"></p>
+      </div>
+      <div class="field">
+        <label for={`${id}-email`}>Email <span class="req" aria-hidden="true">*</span></label>
+        <input id={`${id}-email`} name="email" type="email" autocomplete="email" required maxlength="160" />
+        <p class="err"></p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field field--phone">
+        <label for={`${id}-phone`}>Phone number <span class="req" aria-hidden="true">*</span></label>
+        <div class="phone">
+          <label class="visually-hidden" for={`${id}-dial`}>Country code</label>
+          <select id={`${id}-dial`} class="dial" autocomplete="tel-country-code">
+            <option value="">Code</option>
+            {dialCodes.map((d) => <option value={`+${d}`}>+{d}</option>)}
+          </select>
+          <input id={`${id}-phone`} class="phone-num" type="tel" inputmode="tel" autocomplete="tel-national" required maxlength="20" />
+        </div>
+        <input type="hidden" name="Phone" />
+        <p class="err"></p>
+      </div>
+      <div class="field">
+        <label for={`${id}-film`}>Type of film <span class="req" aria-hidden="true">*</span></label>
+        <select id={`${id}-film`} name="Type of Film" required>
+          <option value="">Select a film</option>
+          {filmOptions.map((o) => <option value={o.label} data-slug={o.value}>{o.label}</option>)}
+        </select>
+        <p class="err"></p>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend class="f-legend">Your requirement <span class="opt">(optional, estimates are fine)</span></legend>
+    <div class="row">
+      <div class="field">
+        <label for={`${id}-thk`}>Thickness <span class="unit">µm</span></label>
+        <input id={`${id}-thk`} name="Estimated Thickness (microns)" type="number" inputmode="decimal" min="1" max="500" step="any" aria-describedby={`${id}-thk-h`} />
+        <p class="hint" id={`${id}-thk-h`}>Our range: 9–50 µm</p>
+        <p class="err"></p>
+      </div>
+      <div class="field">
+        <label for={`${id}-w`}>Width <span class="unit">mm</span></label>
+        <input id={`${id}-w`} name="Estimated Width (mm)" type="number" inputmode="decimal" min="1" max="5000" step="any" aria-describedby={`${id}-w-h`} />
+        <p class="hint" id={`${id}-w-h`}>Our range: 50–2000 mm</p>
+        <p class="err"></p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for={`${id}-len`}>Length <span class="unit">m</span></label>
+        <input id={`${id}-len`} name="Estimated Length (m)" type="number" inputmode="decimal" min="1" max="50000" step="any" aria-describedby={`${id}-len-h`} />
+        <p class="hint" id={`${id}-len-h`}>Our range: 500–5000 m</p>
+        <p class="err"></p>
+      </div>
+      <div class="field">
+        <label for={`${id}-core`}>Core diameter <span class="unit">inches</span></label>
+        <input id={`${id}-core`} name="Estimated Core Diameter (inches)" type="number" inputmode="decimal" min="0.5" max="12" step="any" aria-describedby={`${id}-core-h`} />
+        <p class="hint" id={`${id}-core-h`}>Our range: 1″–3″</p>
+        <p class="err"></p>
+      </div>
+    </div>
+    <div class="field">
+      <label for={`${id}-msg`}>Additional message</label>
+      <textarea id={`${id}-msg`} name="Additional Message" rows="4" maxlength="3000" placeholder="Load type and weight, wrapper model, monthly quantity, delivery destination…"></textarea>
+    </div>
+    <label class="check">
+      <input type="checkbox" name="Free Sample Requested" value="Yes" />
+      <span>Send me a free sample</span>
+    </label>
+  </fieldset>
+
+  <p class="privacy small muted">
+    By sending this form, you agree to us using these details to respond to your enquiry. See our <a href="/privacy/">privacy notice</a>.
+  </p>
+  <button type="submit" class="btn btn--primary submit">
+    <span class="submit__label">Send enquiry</span>
+  </button>
+  <p class="small muted req-note"><span class="req">*</span> Required</p>
+</form>
+
+<div class="enquiry-success" hidden tabindex="-1">
+  <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e6f5fc"/><path d="M7 12.5l3 3 7-7" fill="none" stroke="#0784b1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h3>Thank you for your enquiry.</h3>
+  <p>Our team will review your requirements and get in touch with you.</p>
+</div>
+
+<script>
+  function setup(form: HTMLFormElement) {
+    const countries: Record<string, number> = JSON.parse(form.dataset.countries || '{}');
+    const q = <T extends Element>(sel: string) => form.querySelector<T>(sel)!;
+    const country = q<HTMLInputElement>('input[name="Country"]');
+    const dial = q<HTMLSelectElement>('select.dial');
+    const phone = q<HTMLInputElement>('input.phone-num');
+    const phoneHidden = q<HTMLInputElement>('input[name="Phone"]');
+    const film = q<HTMLSelectElement>('select[name="Type of Film"]');
+    const subject = q<HTMLInputElement>('input[name="subject"]');
+    const status = q<HTMLDivElement>('.form-status');
+    const submit = q<HTMLButtonElement>('button[type="submit"]');
+    const success = form.nextElementSibling as HTMLElement;
+
+    // Pre-select the film from ?film=<slug>
+    const slug = new URLSearchParams(location.search).get('film');
+    if (slug) {
+      const opt = Array.from(film.options).find((o) => o.dataset.slug === slug);
+      if (opt) film.value = opt.value;
+    }
+
+    const matchCountry = (v: string) => countries[v.trim().toLowerCase()];
+    country.addEventListener('change', () => {
+      const d = matchCountry(country.value);
+      if (d) dial.value = `+${d}`;
+    });
+
+    const errEl = (el: Element) => el.closest('.field')?.querySelector<HTMLElement>('.err');
+    function setErr(el: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement, msg: string) {
+      const e = errEl(el);
+      if (e) e.textContent = msg;
+      el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      if (e && msg) {
+        if (!e.id) e.id = `${el.id}-err`;
+        el.setAttribute('aria-describedby', [el.getAttribute('aria-describedby')?.replace(e.id, '').trim(), e.id].filter(Boolean).join(' '));
+      }
+    }
+
+    function validate(): HTMLElement | null {
+      let first: HTMLElement | null = null;
+      const fail = (el: any, msg: string) => { setErr(el, msg); if (!first) first = el; };
+      const name = q<HTMLInputElement>('input[name="Full Name"]');
+      const email = q<HTMLInputElement>('input[name="email"]');
+      name.value.trim().length >= 2 ? setErr(name, '') : fail(name, 'Please enter your full name.');
+      matchCountry(country.value) ? setErr(country, '') : fail(country, 'Please choose a country from the list.');
+      /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim()) ? setErr(email, '') : fail(email, 'Please enter a valid email address.');
+      const digits = phone.value.replace(/[^\d]/g, '');
+      if (!dial.value) fail(phone, 'Please choose a country code.');
+      else if (digits.length < 6 || digits.length > 15) fail(phone, 'Please enter a valid phone number.');
+      else setErr(phone, '');
+      film.value ? setErr(film, '') : fail(film, 'Please select a type of film.');
+      form.querySelectorAll<HTMLInputElement>('input[type="number"]').forEach((n) => {
+        if (n.value === '') return setErr(n, '');
+        const v = Number(n.value), min = Number(n.min), max = Number(n.max);
+        Number.isFinite(v) && v >= min && v <= max ? setErr(n, '') : fail(n, `Enter a number between ${min} and ${max}.`);
+      });
+      return first;
+    }
+
+    form.addEventListener('input', (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t.getAttribute('aria-invalid') === 'true') setErr(t, '');
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.hidden = true;
+      const bad = validate();
+      if (bad) {
+        status.textContent = 'Please check the highlighted fields.';
+        status.className = 'form-status is-error';
+        status.hidden = false;
+        (bad as HTMLElement).focus();
+        return;
+      }
+      phoneHidden.value = `${dial.value} ${phone.value.trim()}`;
+      subject.value = `New website enquiry – ${film.value} – ${country.value.trim()}`;
+      submit.disabled = true;
+      submit.querySelector('.submit__label')!.textContent = 'Sending…';
+      try {
+        const body = new URLSearchParams(new FormData(form) as any).toString();
+        const res = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body,
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.hidden = true;
+        success.hidden = false;
+        success.focus();
+      } catch {
+        status.innerHTML = 'Sorry, your enquiry could not be sent. Please try again, or email us at <a href="mailto:mailbox.shreejaiambe@gmail.com">mailbox.shreejaiambe@gmail.com</a>.';
+        status.className = 'form-status is-error';
+        status.hidden = false;
+        status.focus?.();
+      } finally {
+        submit.disabled = false;
+        submit.querySelector('.submit__label')!.textContent = 'Send enquiry';
+      }
+    });
+  }
+  document.querySelectorAll<HTMLFormElement>('form.enquiry').forEach(setup);
+</script>
+
+<style>
+  .enquiry { display: grid; gap: 8px; }
+  fieldset { border: 0; padding: 0; margin: 0 0 12px; min-width: 0; }
+  .f-legend { font-weight: 700; color: var(--navy-900); font-size: 1.05rem; margin-bottom: 14px; padding: 0; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+  @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
+  .field { display: flex; flex-direction: column; margin-bottom: 14px; min-width: 0; }
+  label { font-weight: 600; font-size: .93rem; color: var(--navy-900); margin-bottom: 6px; }
+  .req { color: #b42318; }
+  .opt, .unit { font-weight: 450; color: var(--grey-500); font-size: .88em; }
+  input:not([type='checkbox']), select, textarea {
+    font: inherit; font-size: 1rem; color: var(--text);
+    min-height: 48px; padding: 10px 14px; width: 100%;
+    border: 1.5px solid var(--grey-200); border-radius: var(--radius-sm); background: #fff;
+  }
+  textarea { min-height: 110px; resize: vertical; }
+  input:hover, select:hover, textarea:hover { border-color: #c3ccd2; }
+  input:focus, select:focus, textarea:focus { border-color: var(--cyan-dark); outline: none; box-shadow: 0 0 0 3px rgba(8, 168, 224, .2); }
+  [aria-invalid='true'] { border-color: #b42318 !important; }
+  .err { color: #b42318; font-size: .85rem; margin: 6px 0 0; min-height: 0; }
+  .err:empty { display: none; }
+  .hint { font-size: .8rem; color: var(--grey-500); margin: 5px 0 0; }
+  .phone { display: grid; grid-template-columns: 104px 1fr; gap: 8px; }
+  .check { display: flex; align-items: center; gap: 10px; font-weight: 550; cursor: pointer; margin: 4px 0 8px; }
+  .check input { width: 20px; height: 20px; accent-color: var(--cyan-dark); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .submit { width: 100%; max-width: 320px; min-height: 52px; font-size: 1.05rem; }
+  .submit:disabled { opacity: .7; cursor: progress; }
+  .privacy { margin: 0 0 6px; }
+  .req-note { margin: 4px 0 0; }
+  .form-status { padding: 12px 16px; border-radius: var(--radius-sm); font-weight: 550; }
+  .form-status.is-error { background: #fef3f2; color: #912018; border: 1px solid #fecdca; }
+  .enquiry-success { text-align: center; padding: 40px 16px; }
+  .enquiry-success svg { margin: 0 auto 14px; }
+  .enquiry-success h3 { font-size: 1.4rem; }
+  .enquiry-success:focus { outline: none; }
+</style>

@@ -1,0 +1,76 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const site = Astro.site ?? new URL('https://sjafpl.netlify.app');
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.pubDate.toISOString(),
+  dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
+  author: { '@type': 'Organization', name: 'Shree Jai Ambe FlexiPack Pvt Ltd' },
+  publisher: { '@type': 'Organization', name: 'Shree Jai Ambe FlexiPack Pvt Ltd' },
+  mainEntityOfPage: new URL(`/blog/${post.id}/`, site).href,
+};
+---
+<Base title={post.data.title} description={post.data.description} type="article" ogImage={post.data.image?.src} jsonLd={articleLd}>
+  <article class="article">
+    <header class="container article__head">
+      <a href="/blog/" class="back">← All articles</a>
+      <h1>{post.data.title}</h1>
+      <p class="meta">
+        <time datetime={post.data.pubDate.toISOString()}>{fmt(post.data.pubDate)}</time>
+        {post.data.updatedDate && <> · Updated <time datetime={post.data.updatedDate.toISOString()}>{fmt(post.data.updatedDate)}</time></>}
+      </p>
+    </header>
+    {post.data.image && (
+      <div class="container article__img">
+        <Image src={post.data.image} alt={post.data.imageAlt ?? ''} widths={[800, 1200, 1600]} sizes="(max-width: 900px) 100vw, 860px" format="webp" loading="eager" />
+      </div>
+    )}
+    <div class="container prose">
+      <Content />
+    </div>
+    <div class="container article__cta">
+      <div>
+        <h2>Need stretch film for your loads?</h2>
+        <p class="muted">Tell us your film type and sizes. Free samples are available.</p>
+      </div>
+      <a href="/enquiry/" class="btn btn--primary">Make an Enquiry</a>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .article { padding: clamp(40px, 6vw, 72px) 0; }
+  .article__head, .prose, .article__img, .article__cta { max-width: 820px; }
+  .back { font-size: .9rem; text-decoration: none; font-weight: 600; }
+  .article__head h1 { font-size: clamp(2rem, 4.2vw, 2.9rem); margin: 18px 0 12px; }
+  .meta { color: var(--grey-500); font-size: .92rem; }
+  .article__img { margin-top: 24px; margin-bottom: 32px; }
+  .article__img :global(img) { border-radius: var(--radius); width: 100%; }
+  .prose { font-size: 1.08rem; line-height: 1.75; }
+  .prose :global(h2) { font-size: 1.6rem; margin-top: 1.8em; }
+  .prose :global(h3) { font-size: 1.25rem; margin-top: 1.5em; }
+  .prose :global(ul), .prose :global(ol) { padding-left: 1.3em; }
+  .prose :global(li) { margin-bottom: .4em; }
+  .prose :global(table) { width: 100%; border-collapse: collapse; font-size: .95rem; margin: 1.5em 0; }
+  .prose :global(th), .prose :global(td) { border: 1px solid var(--grey-200); padding: 10px 12px; text-align: left; }
+  .prose :global(th) { background: var(--grey-50); }
+  .prose :global(blockquote) { border-left: 3px solid var(--cyan); margin: 1.5em 0; padding: .2em 0 .2em 1.2em; color: var(--grey-700); }
+  .prose :global(.sources), .prose :global(h2#sources ~ ol), .prose :global(h2#references ~ ol) { font-size: .9rem; color: var(--grey-700); }
+  .article__cta { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 48px; padding: 28px; border-radius: var(--radius); background: var(--cyan-soft); }
+  .article__cta h2 { font-size: 1.3rem; margin-bottom: 4px; }
+  .article__cta p { margin: 0; }
+</style>

@@ -1,0 +1,81 @@
+---
+const nav = [
+  { href: '/products/', label: 'Product' },
+  { href: '/about/', label: 'About Us' },
+  { href: '/contact/', label: 'Contact Us' },
+  { href: '/blog/', label: 'Blog' },
+];
+const path = Astro.url.pathname;
+const isActive = (href: string) => path === href || path.startsWith(href);
+---
+<header class="site-header">
+  <div class="container bar">
+    <a href="/" class="brand" aria-label="Shree Jai Ambe FlexiPack Pvt Ltd, home">
+      <span class="brand__mark">SJAFPL</span>
+      <span class="brand__name">Shree Jai Ambe FlexiPack Pvt Ltd</span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" type="button">
+      <span class="visually-hidden">Menu</span>
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path class="i-open" d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="i-close" d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <nav id="site-nav" class="nav" aria-label="Main">
+      <ul>
+        {nav.map((n) => (
+          <li><a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+      <a href="/enquiry/" class="btn btn--dark btn--sm nav-cta">Make an Enquiry</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.getElementById('site-nav');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    nav?.classList.toggle('is-open', !open);
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255, 255, 255, .96);
+    backdrop-filter: saturate(1.2) blur(8px);
+    border-bottom: 1px solid var(--grey-200);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); gap: 24px; }
+  .brand { display: flex; flex-direction: column; text-decoration: none; line-height: 1.05; }
+  .brand__mark { font-weight: 850; font-size: 1.35rem; letter-spacing: 0.02em; color: var(--navy-900); }
+  .brand__name { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--grey-500); margin-top: 4px; }
+  .nav { display: flex; align-items: center; gap: 28px; }
+  .nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+  .nav ul a {
+    color: var(--navy-900); text-decoration: none; font-weight: 550; font-size: 0.98rem;
+    padding: 8px 0; border-bottom: 2px solid transparent;
+  }
+  .nav ul a:hover { border-bottom-color: var(--grey-200); }
+  .nav ul a[aria-current='page'] { border-bottom-color: var(--cyan); }
+  .menu-toggle { display: none; background: none; border: 0; color: var(--navy-900); padding: 8px; cursor: pointer; border-radius: 6px; }
+  .menu-toggle .i-close { display: none; }
+  .menu-toggle[aria-expanded='true'] .i-open { display: none; }
+  .menu-toggle[aria-expanded='true'] .i-close { display: inline; }
+
+  @media (max-width: 860px) {
+    .menu-toggle { display: inline-flex; }
+    .nav {
+      display: none; position: absolute; left: 0; right: 0; top: var(--header-h);
+      background: var(--white); border-bottom: 1px solid var(--grey-200);
+      flex-direction: column; align-items: stretch; padding: 8px 24px 20px; gap: 12px;
+      box-shadow: 0 12px 24px rgba(2, 34, 51, .08);
+    }
+    .nav.is-open { display: flex; }
+    .nav ul { flex-direction: column; gap: 0; }
+    .nav ul a { display: block; padding: 14px 0; border-bottom: 1px solid var(--grey-100); font-size: 1.05rem; }
+    .nav ul a[aria-current='page'] { color: var(--cyan-dark); border-bottom-color: var(--grey-100); }
+    .nav-cta { width: 100%; min-height: 48px; }
+  }
+  @media (max-width: 380px) { .brand__name { display: none; } }
+</style>

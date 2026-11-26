@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base
+  title="Blog: Stretch Film and Industrial Packaging Insights | SJAFPL"
+  description="Practical, fact-checked articles on stretch film, pallet wrapping and industrial packaging from SJAFPL."
+>
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">Blog</p>
+      <h1>Stretch film, explained.</h1>
+      <p class="lede">Practical, fact-checked articles on stretch film, pallet wrapping and industrial packaging.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {posts.length === 0 ? (
+        <div class="empty">
+          <svg width="48" height="48" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" fill="#e6f5fc"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#0784b1" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <h2>Articles coming soon</h2>
+          <p class="muted">We're preparing articles on stretch film applications, film properties and pallet load stability. In the meantime, browse our products or send us a question.</p>
+          <div class="empty__actions">
+            <a href="/products/" class="btn btn--ghost">View products</a>
+            <a href="/enquiry/" class="btn btn--primary">Make an Enquiry</a>
+          </div>
+        </div>
+      ) : (
+        <ul class="posts">
+          {posts.map((p) => (
+            <li>
+              <a href={`/blog/${p.id}/`} class="post card">
+                {p.data.image && <Image src={p.data.image} alt={p.data.imageAlt ?? ''} widths={[400, 800]} sizes="(max-width: 760px) 100vw, 33vw" format="webp" class="post__img" />}
+                <div class="post__body">
+                  <time datetime={p.data.pubDate.toISOString()}>{fmt(p.data.pubDate)}</time>
+                  <h2>{p.data.title}</h2>
+                  <p>{p.data.description}</p>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .empty { max-width: 560px; margin: 0 auto; text-align: center; padding: 24px 0 8px; }
+  .empty svg { margin: 0 auto 16px; }
+  .empty h2 { font-size: 1.6rem; }
+  .empty__actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+  .posts { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  @media (max-width: 960px) { .posts { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .posts { grid-template-columns: 1fr; } }
+  .post { display: flex; flex-direction: column; height: 100%; overflow: hidden; text-decoration: none; color: inherit; }
+  .post:hover { border-color: var(--cyan); color: inherit; }
+  .post__img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .post__body { padding: 20px; }
+  .post time { font-size: .82rem; color: var(--grey-500); }
+  .post h2 { font-size: 1.15rem; margin: 6px 0 8px; }
+  .post p { margin: 0; color: var(--grey-700); font-size: .95rem; }
+</style>

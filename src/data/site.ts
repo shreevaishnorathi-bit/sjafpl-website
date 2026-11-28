@@ -27,7 +27,7 @@ export const company = {
 
 export const contacts = [
   { name: 'Mr. Sumeet Sharma', display: '+91 91674 68328', tel: '+919167468328', wa: '919167468328' },
-  { name: 'Mr. Durgaprasad Rathi', display: '+91 93720 09392', tel: '+919372009392', wa: '919372009392' },
+  { name: 'Mr. Tejas Vyas', display: '+91 81088 64704', tel: '+918108864704', wa: '918108864704' },
 ];
 
 export const keyFacts = [

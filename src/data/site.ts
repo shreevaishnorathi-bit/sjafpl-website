@@ -1,6 +1,10 @@
 // Single source of truth for company facts. Everything here is taken from the
 // approved SJAFPL brochure (Nov 2026) or confirmed by the client in writing.
 
+// Pre-launch: the site is public but unlisted (search engines told not to index it).
+// At launch, set to false and remove the X-Robots-Tag header in netlify.toml.
+export const UNLISTED = true;
+
 export const company = {
   legalName: 'Shree Jai Ambe FlexiPack Pvt Ltd',
   shortName: 'SJAFPL',

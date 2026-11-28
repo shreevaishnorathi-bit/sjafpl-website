@@ -12,6 +12,8 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "SAMEORIGIN"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    # Pre-launch: keep the site out of search engines. Remove at launch.
+    X-Robots-Tag = "noindex, nofollow"
 
 [[headers]]
   for = "/_astro/*"

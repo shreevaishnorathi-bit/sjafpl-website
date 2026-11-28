@@ -82,13 +82,7 @@ const basics = [
             </div>
           </article>
         ))}
-        <p class="sources small muted">
-          Sources:&nbsp;
-          <a href="https://en.wikipedia.org/wiki/Stretch_wrap" rel="noopener" target="_blank">Stretch wrap (Wikipedia)</a> ·
-          <a href="https://en.wikipedia.org/wiki/Blown_film_extrusion" rel="noopener" target="_blank">Blown film extrusion (Wikipedia)</a> ·
-          <a href="https://www.lantech.com/blown-vs-cast-how-is-stretch-film-made/" rel="noopener" target="_blank">Lantech: blown vs cast</a> ·
-          <a href="https://store.astm.org/d8314-20.html" rel="noopener" target="_blank">ASTM D8314, guide to testing applied stretch film</a>
-        </p>
+        {/* Sources for this section are kept in docs/content-sources.md (not published). */}
       </div>
     </div>
   </section>
@@ -175,7 +169,6 @@ const basics = [
   .basic:first-child { padding-top: 6px; }
   .basic__n { font-weight: 800; color: var(--cyan-dark); font-size: .95rem; padding-top: 2px; }
   .basic p { margin: 0; color: var(--grey-700); }
-  .sources { margin-top: 18px; line-height: 1.7; }
   @media (max-width: 900px) { .basics { grid-template-columns: 1fr; } }
 
   .head-row { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 32px; flex-wrap: wrap; }

@@ -6,8 +6,7 @@ const year = new Date().getFullYear();
 <footer class="footer">
   <div class="container footer__grid">
     <div>
-      <p class="f-mark">SJA</p>
-      <p class="f-name">{company.legalName}</p>
+      <img src="/brand/sja-logo-white.svg" alt="SJA, Shree Jai Ambe FlexiPack Pvt Ltd" width="434" height="120" class="f-logo" loading="lazy" />
       <p class="f-copy">Cast LLDPE stretch film, made in-house in Gujarat, India.</p>
       <p class="f-badge">GPCB EPR registered</p>
     </div>
@@ -58,6 +57,7 @@ const year = new Date().getFullYear();
   .footer__grid { display: grid; grid-template-columns: 1.2fr 1.15fr 1.35fr 0.8fr; gap: 40px; }
   @media (max-width: 960px) { .footer__grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 560px) { .footer__grid { grid-template-columns: 1fr; gap: 32px; } }
+  .f-logo { height: 58px; width: auto; display: block; margin-bottom: 18px; }
   .f-mark { font-family: var(--font-head); color: #fff; font-weight: 800; font-size: 1.7rem; margin: 0; letter-spacing: .06em; line-height: 1; }
   .f-name { font-family: var(--font-head); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: #8fa6b2; margin: 4px 0 16px; }
   .f-copy { max-width: 30ch; }

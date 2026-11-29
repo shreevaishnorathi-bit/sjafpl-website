@@ -31,6 +31,7 @@ const orgLd = {
   name: company.legalName,
   alternateName: company.shortName,
   url: site.href,
+  logo: new URL('/brand/sja-logo.png', site).href,
   email: company.email,
   foundingDate: String(company.established),
   address: {
@@ -65,6 +66,7 @@ const ld = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
     {(noindex || UNLISTED) && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#022233" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={company.legalName} />

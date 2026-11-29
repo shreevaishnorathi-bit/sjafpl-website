@@ -10,9 +10,8 @@ const isActive = (href: string) => path === href || path.startsWith(href);
 ---
 <header class="site-header">
   <div class="container bar">
-    <a href="/" class="brand" aria-label="Shree Jai Ambe FlexiPack Pvt Ltd, home">
-      <span class="brand__mark">SJA</span>
-      <span class="brand__name">Shree Jai Ambe FlexiPack Pvt Ltd</span>
+    <a href="/" class="brand" aria-label="SJA, Shree Jai Ambe FlexiPack Pvt Ltd, home">
+      <img src="/brand/sja-logo.svg" alt="SJA, Shree Jai Ambe FlexiPack Pvt Ltd" width="434" height="120" class="brand__logo" />
     </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" type="button">
       <span class="visually-hidden">Menu</span>
@@ -47,9 +46,8 @@ const isActive = (href: string) => path === href || path.startsWith(href);
     border-bottom: 1px solid var(--grey-200);
   }
   .bar { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); gap: 24px; }
-  .brand { display: flex; flex-direction: column; text-decoration: none; line-height: 1.05; }
-  .brand__mark { font-family: var(--font-head); font-weight: 800; font-size: 1.9rem; letter-spacing: 0.08em; color: var(--navy-900); line-height: 1; }
-  .brand__name { font-family: var(--font-head); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--grey-500); margin-top: 5px; padding-top: 5px; border-top: 2px solid var(--cyan); }
+  .brand { display: flex; align-items: center; text-decoration: none; }
+  .brand__logo { height: 54px; width: auto; display: block; }
   .nav { display: flex; align-items: center; gap: 28px; }
   .nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
   .nav ul a {
@@ -77,5 +75,6 @@ const isActive = (href: string) => path === href || path.startsWith(href);
     .nav ul a[aria-current='page'] { color: var(--cyan-dark); border-bottom-color: var(--grey-100); }
     .nav-cta { width: 100%; min-height: 48px; }
   }
-  @media (max-width: 400px) { .brand__name { font-size: 0.5rem; letter-spacing: 0.1em; } }
+  @media (max-width: 860px) { .brand__logo { height: 46px; } }
+  @media (max-width: 380px) { .brand__logo { height: 40px; } }
 </style>

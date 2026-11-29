@@ -2,11 +2,11 @@
 import Base from '../layouts/Base.astro';
 import ContactActions from '../components/ContactActions.astro';
 import { company, contacts } from '../data/site';
-const mapQuery = encodeURIComponent('Laxmi Industrial Park, Bhilad Nargol Road, Saronda, Umbergaon, Gujarat 396135');
+const mapUrl = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 ---
 <Base
   title="Contact Us | SJA Stretch Film, Umbergaon, Gujarat"
-  description="Contact Shree Jai Ambe FlexiPack for stretch film enquiries. Call or WhatsApp Sumeet Sharma or Tejas Vyas, or email mailbox.shreejaiambe@gmail.com."
+  description="Contact Shree Jai Ambe FlexiPack (office in Goregaon West, Mumbai; plant in Saronda, Gujarat) for stretch film enquiries. Call or WhatsApp Sumeet Sharma or Tejas Vyas, or email mailbox.shreejaiambe@gmail.com."
 >
   <section class="page-head">
     <div class="container">
@@ -34,17 +34,30 @@ const mapQuery = encodeURIComponent('Laxmi Industrial Park, Bhilad Nargol Road, 
 
     <div class="container grid grid-2 lower">
       <div class="card c-card">
+        <p class="c-label">Office</p>
+        <h2>Goregaon West, Mumbai</h2>
+        <address>{company.office.lines.map((l) => <span>{l}<br /></span>)}</address>
+        <a href={mapUrl(company.office.mapQuery)} target="_blank" rel="noopener">Open in Google Maps</a>
+      </div>
+      <div class="card c-card">
         <p class="c-label">Plant</p>
         <h2>Saronda, Gujarat</h2>
         <address>{company.address.lines.map((l) => <span>{l}<br /></span>)}</address>
-        <a href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} target="_blank" rel="noopener">Open in Google Maps</a>
+        <a href={mapUrl(company.plantMapQuery)} target="_blank" rel="noopener">Open in Google Maps</a>
       </div>
+    </div>
+
+    <div class="container lower">
       <div class="card c-card enq-card">
-        <h2>Have a specific requirement?</h2>
-        <p>Tell us the film type, sizes and monthly quantity, and our team will get back to you. Free samples are available.</p>
-        <div class="enq-actions">
-          <a href="/enquiry/" class="btn btn--primary">Make an Enquiry</a>
-          <a href="/SJA-Brochure.pdf" class="btn btn--ghost" download>Download brochure</a>
+        <div class="enq-wrap">
+          <div>
+            <h2>Have a specific requirement?</h2>
+            <p>Tell us the film type, sizes and monthly quantity, and our team will get back to you. Free samples are available.</p>
+          </div>
+          <div class="enq-actions">
+            <a href="/enquiry/" class="btn btn--primary">Make an Enquiry</a>
+            <a href="/SJA-Brochure.pdf" class="btn btn--ghost" download>Download brochure</a>
+          </div>
         </div>
       </div>
     </div>
@@ -60,7 +73,9 @@ const mapQuery = encodeURIComponent('Laxmi Industrial Park, Bhilad Nargol Road, 
   address { font-style: normal; line-height: 1.7; margin-bottom: 14px; color: var(--grey-700); }
   .enq-card { background: var(--navy-900); border-color: var(--navy-900); color: #cfdde5; }
   .enq-card h2 { color: #fff; }
-  .enq-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+  .enq-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .enq-wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .enq-wrap p { margin: 0; max-width: 56ch; }
   .enq-card .btn--ghost { background: transparent; color: #fff; border-color: #2c5263; }
   .enq-card .btn--ghost:hover { border-color: #fff; color: #fff; }
 </style>

@@ -41,6 +41,10 @@ const orgLd = {
     postalCode: company.address.postalCode,
     addressCountry: company.address.country,
   },
+  location: [
+    { '@type': 'Place', name: 'Office', address: { '@type': 'PostalAddress', streetAddress: company.office.street, addressLocality: company.office.locality, addressRegion: company.office.region, postalCode: company.office.postalCode, addressCountry: company.office.country } },
+    { '@type': 'Place', name: 'Plant', address: { '@type': 'PostalAddress', streetAddress: company.address.street, addressLocality: company.address.locality, addressRegion: company.address.region, postalCode: company.address.postalCode, addressCountry: company.address.country } },
+  ],
   contactPoint: contacts.map((c) => ({
     '@type': 'ContactPoint',
     telephone: c.tel,

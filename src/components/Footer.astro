@@ -24,10 +24,16 @@ const year = new Date().getFullYear();
       </ul>
     </div>
     <div>
-      <h2 class="f-h">Plant</h2>
+      <h2 class="f-h">Office</h2>
       <address>
-        {company.address.lines.map((l) => <span>{l}<br /></span>)}
+        {company.office.lines.join(' ')}
       </address>
+      <a class="f-map" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.office.mapQuery)}`} target="_blank" rel="noopener">Map</a>
+      <h2 class="f-h f-h--gap">Plant</h2>
+      <address>
+        {company.address.lines.join(' ')}
+      </address>
+      <a class="f-map" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.plantMapQuery)}`} target="_blank" rel="noopener">Map</a>
     </div>
     <div>
       <h2 class="f-h">Explore</h2>
@@ -49,7 +55,7 @@ const year = new Date().getFullYear();
 
 <style>
   .footer { background: var(--navy-900); color: #b9cad3; padding: 64px 0 28px; font-size: 0.95rem; }
-  .footer__grid { display: grid; grid-template-columns: 1.3fr 1.2fr 1.1fr 0.9fr; gap: 40px; }
+  .footer__grid { display: grid; grid-template-columns: 1.2fr 1.15fr 1.35fr 0.8fr; gap: 40px; }
   @media (max-width: 960px) { .footer__grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 560px) { .footer__grid { grid-template-columns: 1fr; gap: 32px; } }
   .f-mark { font-family: var(--font-head); color: #fff; font-weight: 800; font-size: 1.7rem; margin: 0; letter-spacing: .06em; line-height: 1; }
@@ -64,6 +70,8 @@ const year = new Date().getFullYear();
   .f-person { display: block; color: #fff; font-weight: 600; margin-bottom: 6px; }
   .f-mail { word-break: break-all; }
   .f-links li { margin-bottom: 10px; }
-  address { font-style: normal; line-height: 1.7; }
+  address { font-style: normal; line-height: 1.6; max-width: 34ch; }
+  .f-map { display: inline-block; margin-top: 6px; font-size: .85rem; color: var(--cyan) !important; }
+  .f-h--gap { margin-top: 26px; }
   .f-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid #16394a; margin-top: 48px; padding-top: 22px; font-size: .82rem; color: #8fa6b2; }
 </style>

@@ -1,4 +1,4 @@
-/* SJAFPL — design tokens taken from the product brochure */
+/* SJA — design tokens taken from the product brochure */
 :root {
   --navy-900: #022233;
   --navy-800: #072630;
@@ -18,7 +18,8 @@
   --radius-sm: 6px;
   --shadow: 0 1px 2px rgba(2, 34, 51, 0.06), 0 8px 24px rgba(2, 34, 51, 0.06);
   --max: 1180px;
-  --font: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-head: 'Manrope Variable', Manrope, 'IBM Plex Sans', system-ui, sans-serif;
   --header-h: 72px;
 }
 
@@ -34,8 +35,8 @@ body {
   font-family: var(--font);
   color: var(--text);
   background: var(--white);
-  font-size: 1.0625rem;
-  line-height: 1.6;
+  font-size: 1.05rem;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -44,9 +45,9 @@ img { max-width: 100%; height: auto; display: block; }
 a { color: var(--cyan-dark); text-underline-offset: 3px; }
 a:hover { color: var(--navy-900); }
 
-h1, h2, h3, h4 { color: var(--navy-900); line-height: 1.15; margin: 0 0 0.6em; letter-spacing: -0.015em; }
-h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -0.03em; }
-h2 { font-size: clamp(1.75rem, 3.2vw, 2.4rem); font-weight: 750; }
+h1, h2, h3, h4 { font-family: var(--font-head); color: var(--navy-900); line-height: 1.12; margin: 0 0 0.6em; letter-spacing: -0.02em; }
+h1 { font-size: clamp(2.3rem, 5vw, 3.5rem); font-weight: 800; letter-spacing: -0.035em; }
+h2 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); font-weight: 700; }
 h3 { font-size: 1.2rem; font-weight: 700; }
 p { margin: 0 0 1em; }
 
@@ -58,6 +59,7 @@ p { margin: 0 0 1em; }
 
 .eyebrow {
   display: inline-block;
+  font-family: var(--font-head);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -75,7 +77,8 @@ p { margin: 0 0 1em; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 48px; padding: 0 22px;
-  font: 600 1rem/1 var(--font);
+  font: 650 0.98rem/1 var(--font-head);
+  letter-spacing: 0.005em;
   border-radius: var(--radius-sm);
   border: 2px solid transparent;
   text-decoration: none; cursor: pointer;
@@ -143,3 +146,6 @@ p { margin: 0 0 1em; }
 
 .note { display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; color: var(--grey-500); margin-top: 14px; }
 .note svg { flex: none; margin-top: 2px; }
+
+/* Figures, labels and table headers in the heading face for a crisp, formal look */
+.table th, .f-legend, label { font-family: var(--font-head); }

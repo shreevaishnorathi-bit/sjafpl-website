@@ -11,7 +11,7 @@ const isActive = (href: string) => path === href || path.startsWith(href);
 <header class="site-header">
   <div class="container bar">
     <a href="/" class="brand" aria-label="Shree Jai Ambe FlexiPack Pvt Ltd, home">
-      <span class="brand__mark">SJAFPL</span>
+      <span class="brand__mark">SJA</span>
       <span class="brand__name">Shree Jai Ambe FlexiPack Pvt Ltd</span>
     </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" type="button">
@@ -48,12 +48,12 @@ const isActive = (href: string) => path === href || path.startsWith(href);
   }
   .bar { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); gap: 24px; }
   .brand { display: flex; flex-direction: column; text-decoration: none; line-height: 1.05; }
-  .brand__mark { font-weight: 850; font-size: 1.35rem; letter-spacing: 0.02em; color: var(--navy-900); }
-  .brand__name { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--grey-500); margin-top: 4px; }
+  .brand__mark { font-family: var(--font-head); font-weight: 800; font-size: 1.9rem; letter-spacing: 0.08em; color: var(--navy-900); line-height: 1; }
+  .brand__name { font-family: var(--font-head); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--grey-500); margin-top: 5px; padding-top: 5px; border-top: 2px solid var(--cyan); }
   .nav { display: flex; align-items: center; gap: 28px; }
   .nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
   .nav ul a {
-    color: var(--navy-900); text-decoration: none; font-weight: 550; font-size: 0.98rem;
+    font-family: var(--font-head); color: var(--navy-900); text-decoration: none; font-weight: 600; font-size: 0.96rem;
     padding: 8px 0; border-bottom: 2px solid transparent;
   }
   .nav ul a:hover { border-bottom-color: var(--grey-200); }
@@ -77,5 +77,5 @@ const isActive = (href: string) => path === href || path.startsWith(href);
     .nav ul a[aria-current='page'] { color: var(--cyan-dark); border-bottom-color: var(--grey-100); }
     .nav-cta { width: 100%; min-height: 48px; }
   }
-  @media (max-width: 380px) { .brand__name { display: none; } }
+  @media (max-width: 400px) { .brand__name { font-size: 0.5rem; letter-spacing: 0.1em; } }
 </style>

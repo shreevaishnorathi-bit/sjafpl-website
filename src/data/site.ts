@@ -1,5 +1,5 @@
 // Single source of truth for company facts. Everything here is taken from the
-// approved SJAFPL brochure (Nov 2026) or confirmed by the client in writing.
+// approved SJA brochure (Nov 2026) or confirmed by the client in writing.
 
 // Pre-launch: the site is public but unlisted (search engines told not to index it).
 // At launch, set to false and remove the X-Robots-Tag header in netlify.toml.
@@ -7,7 +7,7 @@ export const UNLISTED = true;
 
 export const company = {
   legalName: 'Shree Jai Ambe FlexiPack Pvt Ltd',
-  shortName: 'SJAFPL',
+  shortName: 'SJA',
   tagline: 'Holds more. Wastes less.',
   established: 2025,
   email: 'mailbox.shreejaiambe@gmail.com',
@@ -24,7 +24,7 @@ export const company = {
     postalCode: '396135',
     country: 'IN',
   },
-  markets: ['India', 'Gulf', 'Africa', 'Europe & UK', 'Asia'],
+  markets: ['India', 'GCC', 'Africa', 'Europe & UK', 'Asia'],
   industries: ['Logistics', 'Warehousing', 'Manufacturing', 'E-commerce & retail', 'Food & FMCG', 'Export'],
   pastExports: ['Malaysia', 'Thailand', 'the Philippines'],
 };
@@ -40,7 +40,7 @@ export const keyFacts = [
   { value: '3 & 5', label: 'layer cast co-extrusion' },
   { value: '9–50 µm', label: 'thickness range' },
   { value: 'In-house', label: 'testing lab' },
-  { value: 'CPCB EPR', label: 'registered' },
+  { value: 'GPCB EPR', label: 'registered' },
 ];
 
 export type Product = {

@@ -7,13 +7,13 @@ const enquireHref = (slug: string) => `/enquiry/?film=${slug === 'custom-solutio
 const itemList = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: 'SJAFPL stretch film range',
+  name: 'SJA stretch film range',
   itemListElement: products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: `/products/#${p.slug}` })),
 };
 ---
 <Base
-  title="Stretch Film Products: Hand, Machine, Jumbo, Pre-Stretched & More | SJAFPL"
-  description="The SJAFPL range of cast LLDPE stretch film: hand, machine, jumbo and master rolls, pre-stretched, high-performance, coloured, UV-resistant and PE cling film. Made to your size."
+  title="Stretch Film Products: Hand, Machine, Jumbo, Pre-Stretched & More | SJA"
+  description="The SJA range of cast LLDPE stretch film: hand, machine, jumbo and master rolls, pre-stretched, high-performance, coloured, UV-resistant and PE cling film. Made to your size."
   jsonLd={itemList}
 >
   <section class="page-head">

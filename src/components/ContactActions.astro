@@ -4,7 +4,7 @@ interface Props {
   variant?: 'light' | 'dark';
 }
 const { contact, variant = 'light' } = Astro.props;
-const waText = encodeURIComponent('Hello, I would like to enquire about SJAFPL stretch film.');
+const waText = encodeURIComponent('Hello, I would like to enquire about SJA stretch film.');
 ---
 <span class={`ca ca--${variant}`}>
   <a class="ca__phone" href={`tel:${contact.tel}`} aria-label={`Call ${contact.name} on ${contact.display}`}>

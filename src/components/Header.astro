@@ -11,7 +11,7 @@ const isActive = (href: string) => path === href || path.startsWith(href);
 <header class="site-header">
   <div class="container bar">
     <a href="/" class="brand" aria-label="SJA, Shree Jai Ambe FlexiPack Pvt Ltd, home">
-      <img src="/brand/sja-logo.svg" alt="SJA, Shree Jai Ambe FlexiPack Pvt Ltd" width="434" height="120" class="brand__logo" />
+      <picture><source srcset="/brand/sjafpl-logo.webp" type="image/webp" /><img src="/brand/sjafpl-logo.png" alt="SJAFPL, Shree Jai Ambe FlexiPack Pvt Ltd" width="447" height="180" class="brand__logo" /></picture>
     </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" type="button">
       <span class="visually-hidden">Menu</span>
@@ -47,7 +47,7 @@ const isActive = (href: string) => path === href || path.startsWith(href);
   }
   .bar { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); gap: 24px; }
   .brand { display: flex; align-items: center; text-decoration: none; }
-  .brand__logo { height: 54px; width: auto; display: block; }
+  .brand__logo { height: 60px; width: auto; display: block; }
   .nav { display: flex; align-items: center; gap: 28px; }
   .nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
   .nav ul a {
@@ -75,6 +75,6 @@ const isActive = (href: string) => path === href || path.startsWith(href);
     .nav ul a[aria-current='page'] { color: var(--cyan-dark); border-bottom-color: var(--grey-100); }
     .nav-cta { width: 100%; min-height: 48px; }
   }
-  @media (max-width: 860px) { .brand__logo { height: 46px; } }
-  @media (max-width: 380px) { .brand__logo { height: 40px; } }
+  @media (max-width: 860px) { .brand__logo { height: 50px; } }
+  @media (max-width: 380px) { .brand__logo { height: 44px; } }
 </style>
